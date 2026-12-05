@@ -6,6 +6,7 @@
   "tools": {
     "codebuddy": true,
     "codex": true,
+    "deepseek_harness": true,
     "workbuddy": true
   }
 }
