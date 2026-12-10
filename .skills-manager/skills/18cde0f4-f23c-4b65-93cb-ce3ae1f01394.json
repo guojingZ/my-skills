@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "18cde0f4-f23c-4b65-93cb-ce3ae1f01394",
+  "path": "unslop·界面设计",
+  "path_key": "unslop·界面设计",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "git",
+    "ref": "https://github.com/heydamir/unslop/tree/main/skills/unslop",
+    "subpath": "skills\\unslop",
+    "branch": "main"
+  }
+}
