@@ -4,7 +4,9 @@
   "path": "unslop·界面设计",
   "path_key": "unslop·界面设计",
   "enabled": true,
-  "tags": [],
+  "tags": [
+    "设计"
+  ],
   "source": {
     "type": "git",
     "ref": "https://github.com/heydamir/unslop/tree/main/skills/unslop",

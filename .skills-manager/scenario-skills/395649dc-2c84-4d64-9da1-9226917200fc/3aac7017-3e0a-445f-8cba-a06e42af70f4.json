@@ -2,11 +2,13 @@
   "schema_version": 1,
   "scenario_id": "395649dc-2c84-4d64-9da1-9226917200fc",
   "skill_id": "3aac7017-3e0a-445f-8cba-a06e42af70f4",
-  "sort_order": 7,
+  "sort_order": 8,
   "tools": {
+    "claude_code": true,
     "codebuddy": true,
-    "codex": false,
+    "codex": true,
     "deepseek_harness": true,
+    "github_copilot": true,
     "workbuddy": true
   }
 }
