@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "skill_id": "901221c1-cfb1-4cd7-bf6d-37d03d259ade",
+  "path": "manage-skills",
+  "path_key": "manage-skills",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "git",
+    "ref": "https://github.com/xingkongliang/skills-manager/tree/main/skills/manage-skills",
+    "subpath": "skills/manage-skills",
+    "branch": "main",
+    "revision": "28c9f62effb865aeb22849f6d199db50769eb0c8"
+  }
+}
