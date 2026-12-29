@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "skill_id": "ee10d759-4072-4b90-b8d4-0dd3cca4801e",
+  "path": "archscribe",
+  "path_key": "archscribe",
+  "enabled": true,
+  "tags": [
+    "待评估",
+    "项目表达"
+  ],
+  "source": {
+    "type": "local",
+    "ref": null,
+    "subpath": null,
+    "branch": null
+  }
+}
