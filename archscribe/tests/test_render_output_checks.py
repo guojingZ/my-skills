@@ -22,6 +22,21 @@ class RenderOutputChecksTest(unittest.TestCase):
         cls.renderer = load_renderer()
         cls.spec = json.loads((ROOT / "assets" / "default-spec.json").read_text(encoding="utf-8"))
 
+    def test_atlas_examples_and_static_defaults(self):
+        r = self.renderer
+        self.assertEqual(r.DEFAULT_FORMATS_BROWSER, "png,svg,excalidraw")
+        self.assertEqual(r.DEFAULT_FORMATS_PILLOW, "png,excalidraw")
+        self.assertEqual(r.STYLE_THEMES["neon"], r.STYLE_THEMES["default"])
+        for name in ("skill", "handoff", "knowledge"):
+            path = ROOT / "assets" / "examples" / f"atlas-{name}.json"
+            spec = json.loads(path.read_text(encoding="utf-8"))
+            self.assertTrue(spec["evidence"])
+            report = r.validate_spec(spec)
+            self.assertTrue(report["ok"], report)
+            self.assertFalse(report["warnings"], report)
+            for check in r.graph_layout_checks(spec):
+                self.assertTrue(check["ok"], check)
+
     def test_generated_outputs_pass_contract_checks(self):
         with tempfile.TemporaryDirectory() as tmp:
             result = self.renderer.write_outputs(self.spec, Path(tmp), "sample")

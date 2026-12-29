@@ -1895,7 +1895,7 @@ def spec_uses_illustrations(node):
     return False
 
 
-def write_outputs(spec, outdir, basename, icon_engine="pillow", formats=("gif", "png", "excalidraw")):
+def write_outputs(spec, outdir, basename, icon_engine="pillow", formats=("png", "excalidraw")):
     global ICON_GLYPH_MODE
     outdir.mkdir(parents=True, exist_ok=True)
     canvas_frames = spec.get("canvas", {}).get("frames", DEFAULT_FRAMES)
@@ -1954,7 +1954,7 @@ def write_outputs(spec, outdir, basename, icon_engine="pillow", formats=("gif", 
     return result
 
 
-def write_outputs_browser(spec, outdir, basename, animation="flow", formats=("gif", "mp4", "png", "excalidraw")):
+def write_outputs_browser(spec, outdir, basename, animation="flow", formats=("png", "svg", "excalidraw")):
     """Render via the rough.js/Chromium pipeline (scripts/svg_renderer.py)."""
     global ICON_GLYPH_MODE
     outdir.mkdir(parents=True, exist_ok=True)

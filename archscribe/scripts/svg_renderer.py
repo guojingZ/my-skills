@@ -2723,7 +2723,7 @@ def _encode_mp4(frame_paths, fps, mp4_path) -> bool:
 
 
 def render_all(doc, outdir: Path, basename: str, animation: str = "flow",
-               formats=("png", "gif", "mp4", "svg", "excalidraw"), scale: int = 2) -> dict:
+               formats=("png", "svg"), scale: int = 2) -> dict:
     """Render every browser-produced artifact in one Chromium session."""
     from playwright.sync_api import sync_playwright
 
