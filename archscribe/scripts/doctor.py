@@ -15,6 +15,10 @@ REQUIRED_ASSETS = (
     "assets/vendor/rough.js",
     "assets/fonts/Excalifont-Regular.ttf",
     "assets/fonts/NotoSansSC-Regular.ttf",
+    "assets/fonts/NotoSansSC-Bold.ttf",
+    "assets/fonts/NotoSansSC-Regular.woff2",
+    "assets/fonts/NotoSansSC-Bold.woff2",
+    "assets/fonts/Excalifont-Regular.woff2",
 )
 
 
@@ -33,7 +37,10 @@ report = {
     "assets": {},
 }
 for name in BASE_PACKAGES + OPTIONAL_PACKAGES:
-    spec = importlib.util.find_spec(name)
+    try:
+        spec = importlib.util.find_spec(name)
+    except ModuleNotFoundError:
+        spec = None
     report["packages"][name] = {"available": spec is not None}
 ffmpeg = shutil.which("ffmpeg")
 report["tools"]["ffmpeg"] = {"available": bool(ffmpeg), "path": ffmpeg, "version": version([ffmpeg, "-version"]) if ffmpeg else None}

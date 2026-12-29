@@ -1,0 +1,70 @@
+{
+  "title": {
+    "prefix": "Skill 使用与验证",
+    "highlight": "按需调用"
+  },
+  "subtitle": "先确认宿主能否发现技能，再用真实任务检验收益。",
+  "evidence": {
+    "全部节点及连线": "Skills 积累与启用 §1–2，部署、宿主发现、实际调用与验证"
+  },
+  "unknowns": [
+    "具体宿主能否发现、效果是否提升均需实测"
+  ],
+  "layout": "graph",
+  "nodes": [
+    {
+      "id": "task",
+      "label": "匹配任务",
+      "kind": "card"
+    },
+    {
+      "id": "visible",
+      "label": "已发现？",
+      "kind": "decision"
+    },
+    {
+      "id": "run",
+      "label": "实际调用",
+      "kind": "card"
+    },
+    {
+      "id": "stop",
+      "label": "说明缺口",
+      "kind": "terminal"
+    },
+    {
+      "id": "check",
+      "label": "验证与复现",
+      "kind": "card"
+    },
+    {
+      "id": "result",
+      "label": "记录收益与冲突",
+      "kind": "terminal"
+    }
+  ],
+  "edges": [
+    {
+      "from": "task",
+      "to": "visible"
+    },
+    {
+      "from": "visible",
+      "to": "run",
+      "label": "是"
+    },
+    {
+      "from": "visible",
+      "to": "stop",
+      "label": "否"
+    },
+    {
+      "from": "run",
+      "to": "check"
+    },
+    {
+      "from": "check",
+      "to": "result"
+    }
+  ]
+}

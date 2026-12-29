@@ -1,0 +1,86 @@
+{
+  "title": {
+    "prefix": "多角色交接",
+    "highlight": "独立验收"
+  },
+  "subtitle": "正式工程中由 Chat 独验的路径。低风险任务可由 Dot 直接处理并自验。",
+  "evidence": {
+    "全部泳道与交接": "AI 项目总控 README · 角色分工及 B 类实施与独验，选取 Chat 验收路径"
+  },
+  "unknowns": [
+    "是否需要返修取决于验收结果"
+  ],
+  "layout": "swimlane",
+  "lanes": [
+    {
+      "title": "Chat",
+      "subtitle": "研究与判断",
+      "steps": [
+        {
+          "id": "scope",
+          "title": "确认关键范围",
+          "icon": "file"
+        },
+        {
+          "id": "review",
+          "title": "独立核验成果",
+          "icon": "eye"
+        }
+      ]
+    },
+    {
+      "title": "Dot",
+      "subtitle": "任务统筹",
+      "steps": [
+        {
+          "id": "route",
+          "title": "安排执行",
+          "icon": "clipboard"
+        },
+        {
+          "id": "relay",
+          "title": "组织验收",
+          "icon": "message"
+        }
+      ]
+    },
+    {
+      "title": "Codex",
+      "subtitle": "实现与自测",
+      "steps": [
+        {
+          "id": "build",
+          "title": "按范围实施",
+          "icon": "terminal"
+        },
+        {
+          "id": "proof",
+          "title": "自测并交证据",
+          "icon": "check"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "scope",
+      "to": "route"
+    },
+    {
+      "from": "route",
+      "to": "build"
+    },
+    {
+      "from": "build",
+      "to": "proof"
+    },
+    {
+      "from": "proof",
+      "to": "relay"
+    },
+    {
+      "from": "relay",
+      "to": "review"
+    }
+  ]
+}

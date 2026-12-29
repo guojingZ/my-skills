@@ -213,7 +213,7 @@ _RENDER_JS = r"""
     strokeWidth: width,
     fill: fill || undefined,
     fillStyle: "solid",
-  }, extra);
+  }, extra, doc.style === "atlas" ? {roughness: 0, bowing: 0, disableMultiStroke: true} : {});
 
   const arrowHead = (parent, points, stroke, width) => {
     const [a, b] = [points[points.length - 2], points[points.length - 1]];

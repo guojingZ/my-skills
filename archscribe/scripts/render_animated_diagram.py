@@ -92,6 +92,16 @@ DEFAULT_THEME = dict(THEME)
 
 STYLE_THEMES = {
     "default": {},
+    "neon": {},
+    "atlas": {
+        "bg": "#f7f9fc", "white": "#162e4a", "muted": "#47617b", "frame": "#bdcfe3",
+        "core_fill": "#ffffff", "core_stroke": "#2563ae", "green": "#1557a1", "green_fill": "#dbeafe",
+        "purple": "#42669b", "purple_fill": "#e1e8f2", "cyan": "#097882", "blue_fill": "#ecf3fd",
+        "highlight": "#e1edff", "amber": "#a65a0a", "pink": "#a13f60",
+        "archive_fill": "#f0f4fa", "source_fill": "#eef5ff", "pack_fill": "#ffffff",
+        "icon_fill": "#ffffff", "decision_fill": "#e1f3f5",
+        "src_card_fill": "#ffffff", "layer_card_fill": "#ffffff", "pack_card_fill": "#ffffff",
+    },
     # DailyDoseOfDS-style light paper: warm white canvas, sage/periwinkle
     # band tints, near-black ink, white cards with colored strokes.
     "paper": {
@@ -106,7 +116,7 @@ STYLE_THEMES = {
 }
 
 # Light styles skip the dark grain/vignette finish for a clean paper look.
-STYLE_FINISH = {"paper": "light"}
+STYLE_FINISH = {"paper": "light", "atlas": "light"}
 FINISH_MODE = "dark"
 CURRENT_STYLE = "default"
 
@@ -444,7 +454,7 @@ class Excal:
             "fillStyle": "solid",
             "strokeWidth": stroke_width,
             "strokeStyle": stroke_style,
-            "roughness": 1,
+            "roughness": 0 if CURRENT_STYLE == "atlas" else 1,
             "opacity": 100,
             "groupIds": [],
             "frameId": None,
@@ -477,7 +487,7 @@ class Excal:
             {
                 "text": text,
                 "fontSize": int(round(size)),
-                "fontFamily": 5,
+                "fontFamily": 2 if CURRENT_STYLE == "atlas" else 5,
                 "textAlign": align,
                 "verticalAlign": "top",
                 "baseline": int(round(size * 1.25)),
@@ -530,6 +540,7 @@ class Excal:
 
 def draw_text(ex, draw, text, x, y, w, h, size, color=None, align="center", hand=False, bold=False, spacing=3, fit=False, min_size=10, wrap=True):
     color = color or THEME["white"]
+    hand = hand and CURRENT_STYLE != "atlas"
     if fit:
         text, size, font = fit_text(draw, text, w, h, size, min_size=min_size, hand=hand, bold=bold, spacing=spacing, wrap=wrap)
     else:
@@ -1276,7 +1287,8 @@ def draw_chrome(ex, draw, spec, plan):
     draw_text(ex, draw, title.get("subtitle", ""), 104, 90, 420, 25, 15, THEME["muted"], "left")
     fx, fy, fw, fh = plan["frame"]
     draw_rect(ex, draw, fx, fy, fw, fh, THEME["frame"], None, 2, 29)
-    brand(ex, draw, spec.get("signature", "@archscribe"))
+    if CURRENT_STYLE != "atlas" or spec.get("signature"):
+        brand(ex, draw, spec.get("signature", "@archscribe"))
 
 
 def render_panorama(ex, draw, spec, plan):
@@ -2140,7 +2152,7 @@ def check_outputs(result, spec):
             [
                 {"name": "excalidraw_exists", "ok": excalidraw_path.is_file()},
                 {"name": "excalidraw_unique_ids", "ok": len(ids) == len(set(ids))},
-                {"name": "excalidraw_text_font_family", "ok": all(element.get("fontFamily") == 5 for element in text_elements)},
+                {"name": "excalidraw_text_font_family", "ok": all(element.get("fontFamily") == (2 if CURRENT_STYLE == "atlas" else 5) for element in text_elements)},
                 {"name": "excalidraw_files_empty", "ok": excalidraw.get("files") == {}},
             ]
         )
@@ -2204,7 +2216,7 @@ def resolve_custom_icons(spec, spec_dir=None):
 # Top-level spec keys accepted per layout; anything else earns a warning so
 # agent typos ("output s", "stage") surface immediately instead of silently
 # rendering defaults.
-COMMON_SPEC_KEYS = {"layout", "style", "animation", "title", "subtitle", "signature", "canvas", "density", "aspect_ratio", "motion_level"}
+COMMON_SPEC_KEYS = {"evidence", "unknowns", "layout", "style", "animation", "title", "subtitle", "signature", "canvas", "density", "aspect_ratio", "motion_level"}
 LAYOUT_SPEC_KEYS = {
     "panorama": COMMON_SPEC_KEYS | {
         "input_title", "input_style", "inputs", "core", "decision", "output", "loop_label", "retry_label",
@@ -2260,7 +2272,7 @@ def validate_spec(spec, spec_dir=None):
         err("$.layout", f"unknown layout '{layout}'", f"use one of: {', '.join(graph_model.LAYOUTS)}")
         layout = "panorama"
 
-    style = spec.get("style", "default")
+    style = spec.get("style", "atlas")
     if style not in STYLE_THEMES:
         err("$.style", f"unknown style '{style}'", f"use one of: {', '.join(STYLE_THEMES)}")
     animation = spec.get("animation", "flow")
@@ -2441,8 +2453,8 @@ def validate_spec(spec, spec_dir=None):
     return {"ok": not errors, "errors": errors, "warnings": warnings}
 
 
-DEFAULT_FORMATS_BROWSER = "gif,mp4,png,excalidraw"
-DEFAULT_FORMATS_PILLOW = "gif,png,excalidraw"
+DEFAULT_FORMATS_BROWSER = "png,svg,excalidraw"
+DEFAULT_FORMATS_PILLOW = "png,excalidraw"
 ALL_FORMATS = {"gif", "mp4", "png", "excalidraw", "svg", "html"}
 BROWSER_ONLY_FORMATS = {"mp4", "svg", "html"}
 
@@ -2476,8 +2488,8 @@ def main():
     parser.add_argument(
         "--formats",
         default=None,
-        help="Comma-separated outputs. Browser renderer default: gif,mp4,png,excalidraw "
-        "(svg and html also available). Pillow renderer default: gif,png,excalidraw.",
+        help="Comma-separated outputs. Browser renderer default: png,svg,excalidraw "
+        "(GIF, MP4 and HTML optional). Pillow renderer default: png,excalidraw.",
     )
     parser.add_argument(
         "--validate-only",
@@ -2496,7 +2508,7 @@ def main():
         "--style",
         choices=list(STYLE_THEMES),
         default=None,
-        help="Visual style/palette. Overrides the spec 'style' field. Defaults to the spec value or 'default'.",
+        help="Visual style/palette. Overrides the spec 'style' field. Defaults to the spec value or 'atlas'.",
     )
     parser.add_argument(
         "--strict-formats",
@@ -2521,7 +2533,7 @@ def main():
 
     resolve_custom_icons(spec, spec_dir)
 
-    style = args.style or spec.get("style", "default")
+    style = args.style or spec.get("style", "atlas")
     apply_style(style)
 
     browser_ready = svg_renderer is not None and svg_renderer.is_available()

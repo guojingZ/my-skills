@@ -1,0 +1,78 @@
+{
+  "title": {
+    "prefix": "织衡知识积累",
+    "highlight": "证据去向"
+  },
+  "subtitle": "按授权范围处理。审阅疑问和规则候选均允许零新增。",
+  "evidence": {
+    "pdf → text → extract → audit": "ABox 层构建 README · 任务 1–2",
+    "audit → instance / issue / candidate": "同页任务 2–4 与规则行为候选积累说明，按信息类型分流，可并行"
+  },
+  "unknowns": [
+    "候选是否批准及疑问如何裁决均未设定"
+  ],
+  "layout": "graph",
+  "nodes": [
+    {
+      "id": "pdf",
+      "label": "PDF 原件",
+      "kind": "card"
+    },
+    {
+      "id": "text",
+      "label": "转录原文",
+      "kind": "card"
+    },
+    {
+      "id": "extract",
+      "label": "分章摘录",
+      "kind": "card"
+    },
+    {
+      "id": "audit",
+      "label": "核对证据",
+      "kind": "card"
+    },
+    {
+      "id": "instance",
+      "label": "映射实例",
+      "kind": "terminal"
+    },
+    {
+      "id": "issue",
+      "label": "疑问待审",
+      "kind": "terminal"
+    },
+    {
+      "id": "candidate",
+      "label": "规则与行为候选",
+      "kind": "terminal"
+    }
+  ],
+  "edges": [
+    {
+      "from": "pdf",
+      "to": "text"
+    },
+    {
+      "from": "text",
+      "to": "extract"
+    },
+    {
+      "from": "extract",
+      "to": "audit"
+    },
+    {
+      "from": "audit",
+      "to": "instance"
+    },
+    {
+      "from": "audit",
+      "to": "issue"
+    },
+    {
+      "from": "audit",
+      "to": "candidate"
+    }
+  ]
+}
