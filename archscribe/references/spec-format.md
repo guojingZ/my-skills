@@ -2,12 +2,18 @@
 
 Use this reference when authoring JSON for `scripts/render_animated_diagram.py`.
 
+## Project Atlas defaults
+
+Omit style for cool blue on light grey with clean strokes. Explicit default and neon select the legacy dark palette. Paper keeps warm sketch lines. CLI defaults to PNG + SVG + Excalidraw in browser mode, PNG + Excalidraw with Pillow. Request animation or HTML explicitly.
+
+Optional evidence maps node IDs, edge groups or the entire diagram to source sections and observed scope. Optional unknowns is an array of unresolved questions. Both stay in the JSON for review. They are not rendered or verified automatically. Surface consequential limits in visible copy. See assets/examples/atlas-skill.json, atlas-handoff.json and atlas-knowledge.json.
+
 ## Common fields
 
 ```json
 {
   "layout": "panorama | swimlane | graph",
-  "style": "default | paper",
+  "style": "atlas | neon | default | paper",
   "animation": "flow | draw | relay | trace | chapter | failure-recovery",
   "title": {"prefix": "...", "highlight": "...", "subtitle": "..."},
   "signature": "@handle",

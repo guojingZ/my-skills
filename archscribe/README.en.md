@@ -1,3 +1,9 @@
+# Project Atlas · Archscribe
+
+Personal central edition. See [current instructions](SKILL.md) and [spec](references/spec-format.md). Default browser outputs are PNG, SVG and Excalidraw in atlas blue. Choose neon (legacy default) or paper explicitly. Animation and HTML are opt-in.
+
+## Original upstream guide (historical defaults and installation instructions, previews omitted)
+
 <div align="center">
 
 # Archscribe

@@ -39,7 +39,7 @@
     },
     {
       "id": "result",
-      "label": "记录收益与冲突",
+      "label": "记录效果",
       "kind": "terminal"
     }
   ],

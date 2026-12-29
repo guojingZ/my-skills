@@ -1,120 +1,40 @@
 ---
 name: archscribe
-description: Create premium hand-drawn architecture, workflow, and swimlane diagrams in a dark neon or light paper style, with editable Excalidraw sources, PNG/SVG previews, animated GIF/MP4 output, and interactive HTML. Use whenever the user asks for 岚叔动态架构图、手绘架构图、Excalidraw 风格图、DailyDoseOfDS 风格技术图、动态流程图、泳道图、系统可视化，或希望复刻并提升参考架构图。
+description: 分析项目架构、代码调用、业务流程、Skill 机制、团队分工和多 Agent 交接，绘制有依据的系统全景、泳道、分支循环图。支持可编辑 Excalidraw、PNG、SVG、手绘架构图、交互 HTML 和按需 GIF/MP4。个人项目使用，不用于学位论文图件。
 ---
 
-# Archscribe
+# Project Atlas · Archscribe
 
-Turn an article, system description, process, or reference image into a polished hand-drawn diagram. The default browser renderer can produce PNG, GIF, MP4, SVG, editable Excalidraw, and interactive HTML.
+先用一句话说明读者要弄清的关系。简单问题可以直接用文字回答。要求制图时，默认给一张专业蓝白静态图以及可编辑源。
 
-## 1. Check the environment
+## 从事实到关系
 
-Run once per session:
+1. 先看现行入口和本次授权。项目从 README 追到调用入口、数据读写和测试。Skill 核对触发描述、指令、脚本和实际产物，分清收藏、部署、发现、调用和验证。业务与团队按承办人、输入、交付物、接收方、审批条件和退回理由梳理。
+2. 给节点稳定 ID。逐条写出「谁把什么交给谁，何时发生」，区分调用、数据传递、审批和依赖。把来源章节、函数或运行记录记入 spec 的 evidence，注明哪些只是约定、哪些已经实测。冲突或缺证放入 unknowns，并在图注或交付中指出影响。只在关键缺口改变流程时追问。勿从目录顺序推导执行顺序，勿把自测画成独验。
+3. 使用脱敏名称。无授权不放入真实路径、账号、企业数据或私有原文。不要为制图执行待分析的外部操作、部署技能或启动额外 Agent。
 
-```bash
-python -X utf8 -c "import PIL, svg.path"
-python -X utf8 -c "from playwright.sync_api import sync_playwright"
+## 按问题选图
+
+- 全局有哪些组成部分，输入如何汇聚到核心和输出？用 panorama。先对照模板内置的判断和回路，事实不符就换 graph。
+- 谁接手哪份成果？用 swimlane，一行一个角色，显式写 connections。避免自动串联并行职责。参见 [交接](assets/examples/atlas-handoff.json)。
+- 哪些分支可以并行，失败回到哪一步？用 graph。判断写条件，真实回退用 kind=loop，普通分流无需补回路。参见 [Skill 验证](assets/examples/atlas-skill.json) 和 [织衡积累](assets/examples/atlas-knowledge.json)。
+
+只在视角改变理解时比较两种布局。标题点明范围，节点用短动词或对象名，图标保持克制。字段、容量和旧样例见 [格式参考](references/spec-format.md)。
+
+## 生成与核验
+
+从本目录执行，使用具备依赖的隔离 Python。将示例路径和输出目录替换为当前任务的路径，产物放在中央库外。
+
+```powershell
 python -X utf8 scripts/doctor.py
+$spec = 'assets/examples/atlas-skill.json'
+$out = Join-Path $env:TEMP 'atlas-preview'
+python -X utf8 scripts/render_animated_diagram.py --spec $spec --outdir $out --validate-only
+python -X utf8 scripts/render_animated_diagram.py --spec $spec --outdir $out --basename diagram --formats png,svg,excalidraw --strict-formats --check
 ```
 
-- Missing base packages: `python -m pip install -r requirements.txt`
-- Missing Playwright: `python -m pip install -r requirements-browser.txt && python -m playwright install chromium`
-- Missing ffmpeg: MP4 is skipped; other browser formats still work.
-- Chromium unavailable: use `--renderer pillow`. Pillow supports PNG, GIF, and Excalidraw with the classic flow animation.
+基础依赖见 requirements.txt，浏览器另需 requirements-browser.txt 和 Chromium，Windows 可回退到常规安装的 Chrome。缺浏览器可显式用 --renderer pillow --formats png,excalidraw，并披露缺少 SVG。缺字体先检查 assets/fonts，罕见字需实看。未授权不全局安装。
 
-Bundled fonts, icons, and rough.js keep the main visual system portable. Chromium, ffmpeg, and rare CJK fallback fonts remain environment dependencies.
+省略 style 采用 atlas。旧暗色用 --style default 或 neon，暖纸用 paper。需要交互再加 html，需要演示时间顺序再加 gif 或 mp4，MP4 需要 ffmpeg。--formats 会替换默认清单。
 
-## 2. Pick a layout
-
-| Layout | Use it for | Capacity |
-| --- | --- | --- |
-| `panorama` | complete systems with inputs, core, decisions, and detail panels | 2-6 inputs, 2-4 core cards, 0-3 panels |
-| `swimlane` | category bands / comparison rows (DailyDoseOfDS-style), cross-role workflows, catalogs | 2-5 lanes with title + subtitle column, up to 5 steps each, in-lane dashed loop channels |
-| `graph` | free-form per-project workflows with custom loop topology (retry/replan/recall...) | 2-24 nodes, up to 40 edges, auto DAG layout + loop lanes |
-
-Decision rule:
-
-- Whole system with multiple regions → `panorama`
-- Parallel categories, variants, roles, or a comparison ("the N types of X") → `swimlane` (each lane gets a tinted band, a darker title column with optional `subtitle` such as "Triggered by: ...", and right-to-left in-lane connections automatically drop into a dashed loop channel under the cards)
-- Anything with its own topology: linear stages, forks/joins, multiple distinct loops → `graph` (declare `nodes` + `edges`; `kind: "loop"` edges become dashed return channels that fire after the forward wave). Long rightward graphs auto-stack downward to prevent clipped sides and top-heavy layouts.
-
-## 3. Write and validate the spec
-
-Start from `assets/default-spec.json` or a file under `assets/examples/`. The complete field reference is `references/spec-format.md`.
-
-Keep titles short, use the user's language, and move detail into bodies, notes, or an interactive HTML sidebar.
-
-```bash
-python -X utf8 scripts/render_animated_diagram.py --spec spec.json --outdir out --validate-only
-```
-
-Fix every error. Warnings identify long text, unknown icons, ignored fields, content that exceeds a layout's capacity, graph auto-stacking, or ignored graph canvas width/height.
-
-## 4. Choose a visual theme
-
-Two styles, both first-class:
-
-- `default`: black-canvas neon hand drawing — glowing beams, grain, vignette. The brand hero look.
-- `paper`: light warm-white paper (DailyDoseOfDS-style) — sage/periwinkle band tints, near-black ink, white cards with colored strokes; the flow animation becomes small solid dots traveling the arrows instead of neon beams.
-
-Styles control the full palette and finish. Use `--style` to override the spec. Any other style name fails validation.
-
-## 5. Choose animation
-
-- `flow`: continuous data movement; safe default
-- `draw`: whiteboard construction
-- `relay`: one connection at a time
-- `trace`: follow a request path
-- `chapter`: staged explanatory build-up
-- `failure-recovery`: failure/retry-oriented narrative timing
-
-The last three use deterministic narrative choreography and longer minimum timelines. The browser renderer is required for every preset except classic Pillow `flow`.
-
-## 6. Render and verify
-
-First render a PNG for layout review:
-
-```bash
-python -X utf8 scripts/render_animated_diagram.py --spec spec.json --outdir out --basename diagram --formats png --check
-```
-
-Then render the publishing set:
-
-```bash
-python -X utf8 scripts/render_animated_diagram.py --spec spec.json --outdir out --basename diagram --formats gif,mp4,png,excalidraw,svg,html --verify --check --strict-formats
-```
-
-`--formats` is exact: only requested, supported files are emitted. Unknown formats fail. Use `--strict-formats` for publishing so missing MP4/SVG/HTML fails instead of silently falling back. `--check` must return `"ok": true`.
-
-Visually inspect the PNG for overlap, crossing connectors, cramped labels, weak hierarchy, clipped edges, and empty-space imbalance. Shorten copy or switch layout before reducing text below a readable size.
-
-## 7. Icons and brands
-
-Specs use stable semantic icon keys. Core keys include `file`, `folder`, `scan`, `shield`, `db`, `package`, `message`, `api`, `clock`, `brain`, `gear`, `eye`, `terminal`, `globe`, `server`, `lock`, `check`, and `clipboard`.
-
-Additional semantic aliases cover cloud infrastructure, data, AI, security, business roles, and states, including `cloud`, `cluster`, `container`, `queue`, `cache`, `vector-db`, `agent`, `model`, `rag`, `tool-call`, `guardrail`, `evaluation`, `identity`, `audit`, `user`, `success`, `failure`, and `retry`.
-
-For a custom logo or colorful icon, use `icon_file` with a local SVG/PNG path. Use `left_panel.badge_file` for a panorama panel brand mark. Paths resolve relative to the spec.
-
-### Illustration system
-
-Every item that accepts `icon` also accepts:
-
-- `icon_style`: `outline`, `illustrated`, or `hero`.
-- `icon_size`: `compact`, `standard`, or `hero`.
-- `icon_motion`: `auto` (plays the icon's built-in job story) or `none` (freeze at rest pose). Legacy preset names (`think-pulse`, `gear-spin`, `eye-scan`, `memory-write`, `shield-check`, `scope-scan`, `budget-gauge`, `trigger-ping`, `tool-spark`, `output-pop`) are still accepted and behave like `auto`.
-
-Use `outline` for dense secondary nodes, `illustrated` for normal concept cards, and `hero` for the 1-3 concepts that carry the story. The browser renderer draws plate-free "Neon Sketch Duotone" illustrations: theme-ink hand-drawn strokes plus one semantic accent on the moving part, where each of ~56 semantic families performs its own seamless-looping job story (synapse signals, gear pitches, chip drops, shackle clicks — see `references/illustrated-icons.md`). This includes a dedicated loop-workflow pack (`loop`, `decision`, `split`, `merge`, `wait`, `orchestrator`, `subagent`, `handoff`, `human`, `plan`, `score`, `compare`, `sandbox`, `checkpoint`, `error`, `rollback`, `emit`, `ingest`, …) for agent-loop and pipeline diagrams — sample spec `assets/examples/loop-icon-pack-spec.json`. Pillow renders a simplified offline duotone fallback; Excalidraw keeps editable icon placeholders.
-
-For a DailyDoseOfDS-style short loop, use 1210×1138, 20 FPS, 41 frames, stable camera, 1-3 active paths at a time, illustrated/hero icons on the main concepts, and `flow` animation. Start from `assets/examples/illustrated-loop-spec.json` (dark panorama) or `assets/examples/swimlane-spec.json` (light paper bands).
-
-## 8. Delivery
-
-- Show GIF inline when useful.
-- Prefer MP4 for publishing and social platforms.
-- Include PNG for quick viewing.
-- Include `.excalidraw` when editability matters.
-- Offer interactive HTML for exploration or presentations.
-- Use SVG for scalable static publication.
-
-After changing this `SKILL.md`, open a new task or refresh the session before testing trigger behavior. Script and asset changes can be tested immediately.
+逐条回查来源、节点、箭头方向和条件。要求校验 ok，打开 PNG 和 SVG 核对中英文、换行、线穿节点、箭头、裁切和留白。读回 Excalidraw 的文本与箭头，图标和字体可有差异。先简化措辞和调整布局，再缩小字体。报告输出路径、未决项、降级和实际验证范围。

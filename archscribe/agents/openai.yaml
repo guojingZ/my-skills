@@ -1,5 +1,5 @@
 interface:
-  display_name: "Archscribe"
-  short_description: "Hand-drawn animated architecture, swimlane-band, and free-form graph diagrams in dark neon or light paper style"
-  brand_color: "#22C86F"
-  default_prompt: "Use $archscribe to choose the best layout and turn this architecture or process into a verified hand-drawn diagram with editable and publishing outputs."
+  display_name: "Project Atlas · Archscribe"
+  short_description: "基于真实来源绘制项目全景、业务分支、Skill 流程和多角色交接图"
+  brand_color: "#1557A1"
+  default_prompt: "使用 $archscribe 核对项目事实和未知项，选择合适的布局，生成并检查 PNG、SVG 和可编辑 Excalidraw。"

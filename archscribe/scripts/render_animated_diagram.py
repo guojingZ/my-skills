@@ -1458,6 +1458,8 @@ def render_graph(ex, draw, spec, plan):
         if edge.get("label"):
             mx, my, horiz = _edge_label_anchor(pts)
             lw = 150 if horiz else 130
+            if not horiz:
+                mx += 16
             ly = my - 24 if horiz else my - 11
             draw_text(ex, draw, edge["label"], mx - lw / 2, ly, lw, 22, 13,
                       THEME["muted"] if edge.get("loop") else THEME["white"], "center", fit=True, min_size=9)
@@ -1468,7 +1470,7 @@ def render_graph(ex, draw, spec, plan):
         kind = g["_kind"]
         if kind == "decision":
             draw_diamond(ex, draw, x, y, w, h, stroke, THEME["decision_fill"], 2)
-            draw_text(ex, draw, g.get("label", ""), x + 18, y + h / 2 - 22, w - 36, 26, 18,
+            draw_text(ex, draw, g.get("label", ""), x + 18, y + h / 2 - (22 if g.get("body") else 13), w - 36, 26, 18,
                       THEME["white"], "center", hand=True, bold=True, fit=True, min_size=11)
             draw_text(ex, draw, g.get("body", ""), x + 20, y + h / 2 + 6, w - 40, 26, 12,
                       THEME["muted"], "center", fit=True, min_size=8)

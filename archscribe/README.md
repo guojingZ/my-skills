@@ -1,3 +1,9 @@
+# Project Atlas · Archscribe
+
+中央库个人维护版。先读 [使用入口](SKILL.md) 和 [字段说明](references/spec-format.md)。默认蓝白静态 PNG、SVG 和可编辑 Excalidraw。手绘可选 neon（兼容 default）或 paper。动画和交互按需指定。示例见 [Skill](assets/examples/atlas-skill.json)、[角色交接](assets/examples/atlas-handoff.json)、[织衡](assets/examples/atlas-knowledge.json)。[来源与验收](docs/project-atlas-plan.md)。
+
+## 上游原版说明（历史参考，旧预览未导入，默认值及安装方式以现行入口为准）
+
 <div align="center">
 
 # Archscribe

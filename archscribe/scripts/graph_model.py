@@ -595,7 +595,7 @@ def plan_graph(spec):
         if cu < 150 and any(n.get("icon") for n in raw_nodes):
             # Narrow cards stack icon above label and need the extra height.
             card_h = max(card_h, 100)
-        cv, gap_v = card_h, 52
+        cv, gap_v = card_h, 100 if max(map(len, cols.values()), default=0) == 2 else 52
         v_lo = 190 + (len(skips) * lane_pitch + 16 if skips else 0)
     else:
         cu, gap_u = card_h, 64
@@ -683,7 +683,7 @@ def plan_graph(spec):
         # Only edges leaving/entering through the same face compete for the
         # port; loops use the bottom/right face, skips the top/left one, etc.
         peers = [p for p in seq_map.get(nid, []) if p["_class"] == edge["_class"]]
-        if len(peers) < 2:
+        if len(peers) < 2 or any(n["id"] == nid and n["_kind"] == "decision" for n in gnodes):
             return 0.0
         k = next(j for j, p in enumerate(peers) if p is edge)
         return (k - (len(peers) - 1) / 2) * 14
@@ -821,7 +821,7 @@ def plan_graph(spec):
         content_bottom = max([u0 + n_layers * (cu + gap_u) - gap_u] + [b[1] + b[3] for b in boxes.values()])
     if spec.get("footer"):
         content_bottom += 30
-    height = max(560, int(content_bottom) + 84)
+    height = max(560, int(content_bottom) + 97)
     frame = (18, 117, 1174, height - 144)
     glow = [{"box": [18, 117, 1192, height - 27], "color": "frame", "light": "frame", "width": 3},
             {"box": [600, 27, 992, 99], "color": "green", "light": "pink", "width": 2}]
