@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scenario_id": "395649dc-2c84-4d64-9da1-9226917200fc",
-  "name": "Default",
-  "description": "Default startup scenario",
+  "name": "通用轻量",
+  "description": "默认通用能力：技能发现与管理、项目治理、界面设计与润色。其他方法按需单独启用。",
   "icon": null,
   "sort_order": 0
 }

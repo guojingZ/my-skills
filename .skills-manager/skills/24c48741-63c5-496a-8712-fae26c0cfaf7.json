@@ -5,7 +5,7 @@
   "path_key": "ontology-business-map",
   "enabled": true,
   "tags": [
-    "论文"
+    "知识建模"
   ],
   "source": {
     "type": "local",

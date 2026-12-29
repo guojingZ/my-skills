@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "scenario_id": "123e4dbf-628d-44b5-99ea-11950bca631d",
+  "name": "工作台界面设计",
+  "description": "新界面设计与已有界面精修，可独立部署到只需UI能力的Agent。",
+  "icon": null,
+  "sort_order": 999
+}

@@ -5,7 +5,7 @@
   "path_key": "karpathy-guidelines",
   "enabled": true,
   "tags": [
-    "代码"
+    "工程编码"
   ],
   "source": {
     "type": "skillssh",

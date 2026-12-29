@@ -5,7 +5,7 @@
   "path_key": "project-space-governance",
   "enabled": true,
   "tags": [
-    "管理"
+    "项目协作"
   ],
   "source": {
     "type": "local",

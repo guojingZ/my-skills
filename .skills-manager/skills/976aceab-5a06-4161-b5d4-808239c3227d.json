@@ -5,7 +5,7 @@
   "path_key": "brainstorming",
   "enabled": true,
   "tags": [
-    "代码"
+    "方案推敲"
   ],
   "source": {
     "type": "skillssh",

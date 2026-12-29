@@ -5,7 +5,8 @@
   "path_key": "xiaobai-skills",
   "enabled": true,
   "tags": [
-    "temp"
+    "待评估",
+    "技能管理"
   ],
   "source": {
     "type": "git",

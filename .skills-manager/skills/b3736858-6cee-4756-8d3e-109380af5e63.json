@@ -5,7 +5,7 @@
   "path_key": "grill-me",
   "enabled": true,
   "tags": [
-    "管理"
+    "方案推敲"
   ],
   "source": {
     "type": "skillssh",
