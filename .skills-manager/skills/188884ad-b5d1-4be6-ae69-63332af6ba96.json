@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "skill_id": "188884ad-b5d1-4be6-ae69-63332af6ba96",
+  "path": "cn-thesis-figure",
+  "path_key": "cn-thesis-figure",
+  "enabled": true,
+  "tags": [
+    "学术绘图",
+    "科研写作"
+  ],
+  "source": {
+    "type": "local",
+    "ref": null,
+    "subpath": null,
+    "branch": null
+  }
+}
