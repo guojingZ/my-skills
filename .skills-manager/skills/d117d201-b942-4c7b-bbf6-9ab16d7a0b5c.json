@@ -11,6 +11,7 @@
     "type": "git",
     "ref": "https://github.com/Tyuts/xiaobai-skills.git",
     "subpath": null,
-    "branch": null
+    "branch": null,
+    "revision": "14ef03264da2bc15a6b994398d0d2b3f229c9e39"
   }
 }

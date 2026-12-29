@@ -11,6 +11,7 @@
     "type": "skillssh",
     "ref": "hughyau/qiushi-skill/arming-thought",
     "subpath": "skills\\arming-thought",
-    "branch": null
+    "branch": null,
+    "revision": "d25b9a46a226bedc659561e72c487ab33d9a074a"
   }
 }

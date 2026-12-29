@@ -11,6 +11,7 @@
     "type": "skillssh",
     "ref": "othmanadi/planning-with-files/planning-with-files-zh",
     "subpath": "skills\\planning-with-files-zh",
-    "branch": null
+    "branch": null,
+    "revision": "b04ffd9c8f9f93919649d197e5d4ec1bfc06fa14"
   }
 }
