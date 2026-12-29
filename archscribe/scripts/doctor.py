@@ -50,7 +50,8 @@ for rel in REQUIRED_ASSETS:
 try:
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        from svg_renderer import launch_browser
+        browser = launch_browser(p)
         report["tools"]["chromium"] = {"available": True, "version": browser.version}
         browser.close()
 except Exception as exc:

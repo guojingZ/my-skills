@@ -120,7 +120,8 @@ def render_glyph_frames(
     result = {}
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch()
+            from svg_renderer import launch_browser
+            browser = launch_browser(p)
             page = browser.new_page(
                 viewport={"width": render_px, "height": render_px},
                 device_scale_factor=2,

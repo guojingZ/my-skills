@@ -111,7 +111,7 @@ class BrowserRendererTest(unittest.TestCase):
             result = self.svg_renderer.render_all(doc, Path(tmp), "inter", formats=("html",))
             errors = []
             with sync_playwright() as p:
-                browser = p.chromium.launch()
+                browser = self.svg_renderer.launch_browser(p)
                 page = browser.new_page()
                 page.on("pageerror", lambda e: errors.append(str(e)))
                 page.goto(Path(result["html"]).as_uri())

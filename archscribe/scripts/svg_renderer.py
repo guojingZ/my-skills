@@ -58,6 +58,14 @@ FONT_FACES = [
 ]
 
 
+def launch_browser(p):
+    if Path(p.chromium.executable_path).is_file():
+        return p.chromium.launch()
+    if Path("C:/Program Files/Google/Chrome/Application/chrome.exe").is_file():
+        return p.chromium.launch(channel="chrome")
+    return p.chromium.launch()
+
+
 def is_available() -> bool:
     try:
         from playwright.sync_api import sync_playwright  # noqa: F401
@@ -2757,7 +2765,7 @@ def render_all(doc, outdir: Path, basename: str, animation: str = "flow",
         return img
 
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = launch_browser(p)
         page = open_page(browser, scale)
 
         if want & {"svg", "html"}:
