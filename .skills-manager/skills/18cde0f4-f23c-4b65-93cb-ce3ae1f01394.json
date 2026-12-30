@@ -11,6 +11,7 @@
     "type": "git",
     "ref": "https://github.com/heydamir/unslop/tree/main/skills/unslop",
     "subpath": "skills\\unslop",
-    "branch": "main"
+    "branch": "main",
+    "revision": "896748a3220f50b16070b065941d9abba9e9b4f3"
   }
 }

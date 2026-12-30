@@ -11,6 +11,7 @@
     "type": "skillssh",
     "ref": "mattpocock/skills/grill-with-docs",
     "subpath": "skills\\engineering\\grill-with-docs",
-    "branch": null
+    "branch": null,
+    "revision": "558baad362af1352fb24c7998d758ba15ed8d581"
   }
 }
