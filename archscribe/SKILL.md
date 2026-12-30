@@ -5,7 +5,7 @@ description: 分析项目架构、代码调用、业务流程、Skill 机制、�
 
 # Project Atlas · Archscribe
 
-先用一句话说明读者要弄清的关系。简单问题可以直接用文字回答。要求制图时，默认给一张专业蓝白静态图以及可编辑源。
+先用一句话说明读者要弄清的关系。简单问题可以直接用文字回答。要求制图时，默认给一张专业蓝白静态图、可编辑源及保留 evidence/unknowns 的 JSON spec（重新生成与追溯）。按最终读者与用途选择图形语言；同一项目的论文、汇报和维护图可使用不同方法。
 
 ## 从事实到关系
 
@@ -33,7 +33,7 @@ python -X utf8 scripts/render_animated_diagram.py --spec $spec --outdir $out --v
 python -X utf8 scripts/render_animated_diagram.py --spec $spec --outdir $out --basename diagram --formats png,svg,excalidraw --strict-formats --check
 ```
 
-基础依赖见 requirements.txt，浏览器另需 requirements-browser.txt 和 Chromium，Windows 可回退到常规安装的 Chrome。缺浏览器可显式用 --renderer pillow --formats png,excalidraw，并披露缺少 SVG。缺字体先检查 assets/fonts，罕见字需实看。未授权不全局安装。
+基础依赖见 requirements.txt，浏览器另需 requirements-browser.txt 和 Chromium，Windows 可回退到常规安装的 Chrome。doctor 的 ok 仅表示基础依赖；按需核对 capabilities 中 base_ok、browser_ok、publish_ok，SVG 默认路径需要可用浏览器。缺浏览器可显式用 --renderer pillow --icon-engine pillow --formats png,excalidraw，并披露缺少 SVG。缺字体先检查 assets/fonts，罕见字需实看。未授权不全局安装。
 
 省略 style 采用 atlas。旧暗色用 --style default 或 neon，暖纸用 paper。需要交互再加 html，需要演示时间顺序再加 gif 或 mp4，MP4 需要 ffmpeg。--formats 会替换默认清单。
 
