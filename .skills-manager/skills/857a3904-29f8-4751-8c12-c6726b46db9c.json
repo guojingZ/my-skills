@@ -10,8 +10,8 @@
   "source": {
     "type": "skillssh",
     "ref": "othmanadi/planning-with-files/planning-with-files-zh",
-    "subpath": "skills\\planning-with-files-zh",
+    "subpath": "skills/i18n/planning-with-files-zh",
     "branch": null,
-    "revision": "b04ffd9c8f9f93919649d197e5d4ec1bfc06fa14"
+    "revision": "178e099a3c2116f28d5cfd48d4eb76c6a612634f"
   }
 }
